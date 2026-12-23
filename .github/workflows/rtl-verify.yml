@@ -1,0 +1,26 @@
+
+name: MERA RTL Verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  rtl-simulation:
+    name: Compile and simulate MERA RTL
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes iverilog
+
+      - name: Show simulator version
+        run: iverilog -V
+
+      - name: Compile and run testbench
+        run: make clean test
