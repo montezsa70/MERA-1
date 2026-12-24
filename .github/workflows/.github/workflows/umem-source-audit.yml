@@ -1,0 +1,43 @@
+
+name: MERA UMEM Source Audit
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/umem-source-audit.yml'
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out MERA
+        uses: actions/checkout@v4
+
+      - name: Download UMEM reference
+        run: |
+          git clone --depth 1 https://github.com/chientingtung/umem.git upstream-umem
+          mkdir -p build/umem-1.0.0
+          cp -R upstream-umem/1.0.0/. build/umem-1.0.0/
+
+      - name: Audit UMEM files
+        run: |
+          cd build/umem-1.0.0
+
+          test -f README
+          test -f UMEM_technical_manual.pdf
+          test -f code/umem.va
+          test -f code/umem.osdi
+          test -f test_dc.sp
+          test -f test_tran.sp
+          test -f OUT/test_dc.txt
+          test -f OUT/test_tran.txt
+
+          echo "PASS: All eight expected UMEM files verified"
+
+      - name: Save source audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: MERA-UMEM-1.0.0-source
+          path: build/umem-1.0.0/
