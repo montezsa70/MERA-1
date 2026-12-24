@@ -1,3 +1,4 @@
+
 IVERILOG ?= iverilog
 VVP ?= vvp
 BUILD_DIR := build
@@ -9,7 +10,7 @@ all: test
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
-$(SIM): rtl/mera_bank_model.sv rtl/mera_stack_model.sv tb/mera_stack_tb.sv | $(BUILD_DIR)
+$(SIM): mera_bank_model.sv mera_stack_model.sv mera_stack_tb.sv | $(BUILD_DIR)
 	$(IVERILOG) -g2012 -Wall -s mera_stack_tb -o $(SIM) $^
 
 test: $(SIM)
